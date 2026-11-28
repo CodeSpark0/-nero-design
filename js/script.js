@@ -1,74 +1,129 @@
 const projectList = document.getElementById('project-list');
 const filters = document.querySelectorAll('.filters button');
 const localFile = location.protocol === 'file:';
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const imagePath = image => image.dataset.src || image.getAttribute('src');
 
-// Карточки API используют ту же разметку, что и локальные карточки.
+if (reducedMotion.matches) {
+  const video = document.querySelector('.hero-media video');
+  video.autoplay = false;
+  video.pause();
+}
+
+// Галерея загружает дополнительные кадры по мере просмотра.
+function loadImage(image) {
+  if (!image.dataset.src) return;
+  image.src = image.dataset.src;
+  delete image.dataset.src;
+}
+
+function setupGallery(card) {
+  const gallery = card.querySelector('.project-gallery');
+  const counter = card.querySelector('.gallery-counter');
+  const previous = card.querySelector('.gallery-prev');
+  const next = card.querySelector('.gallery-next');
+  const lastIndex = () => gallery.children.length - 1;
+  const clampIndex = index => Math.max(0, Math.min(lastIndex(), index));
+  const currentIndex = () => clampIndex(Math.round(gallery.scrollLeft / gallery.clientWidth));
+
+  function sync() {
+    if (!gallery.clientWidth) return;
+    const index = currentIndex();
+    loadImage(gallery.children[index]);
+    const count = `${index + 1} / ${gallery.children.length}`;
+    if (counter.textContent === count) return;
+    counter.textContent = count;
+    previous.disabled = index === 0;
+    next.disabled = index === lastIndex();
+  }
+
+  function move(direction) {
+    const index = clampIndex(currentIndex() + direction);
+    loadImage(gallery.children[index]);
+    gallery.scrollTo({
+      left: index * gallery.clientWidth,
+      behavior: reducedMotion.matches ? 'instant' : 'smooth',
+    });
+  }
+
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  gallery.addEventListener('scroll', sync, { passive: true });
+  if (typeof ResizeObserver === 'function') new ResizeObserver(sync).observe(gallery);
+  else window.addEventListener('resize', sync);
+  sync();
+  return { card, gallery, sync };
+}
+
+const projectsById = new Map(Array.from(projectList.children, card => [
+  Number(card.dataset.projectId), setupGallery(card),
+]));
+
+// Фильтр сохраняет текущий кадр каждой карточки.
+let selectedCategory = 'all';
+function applyFilter() {
+  for (const { card } of projectsById.values()) {
+    card.hidden = selectedCategory !== 'all' && card.dataset.category !== selectedCategory;
+  }
+}
+for (const filter of filters) {
+  filter.addEventListener('click', () => {
+    selectedCategory = filter.dataset.category;
+    for (const button of filters) button.setAttribute('aria-pressed', String(button === filter));
+    applyFilter();
+  });
+}
+
+// API обновляет карточки на месте, а локальные данные служат запасным вариантом.
+function validProject(project) {
+  return projectsById.has(project?.id) && ['residential', 'commercial'].includes(project.category)
+    && Number.isFinite(project.area) && project.area > 0
+    && [project.title, project.location, project.description].every(value => typeof value === 'string' && value.trim())
+    && Array.isArray(project.images) && project.images.length > 0
+    && project.images.every(path => typeof path === 'string' && /^images\/[\w-]+\.jpg$/.test(path));
+}
+
 async function loadProjects() {
   if (localFile) return;
   try {
     const response = await fetch('/api/projects');
     if (!response.ok) return;
     const projects = await response.json();
-    if (!Array.isArray(projects) || !projects.length) return;
-    const template = projectList.firstElementChild;
-    const imageAlts = new Map([...projectList.querySelectorAll('img')]
-      .map(image => [image.getAttribute('src'), image.alt]));
-    const cards = projects.map(({ title, location, area, category, description, images }) => {
-      const card = template.cloneNode(true);
+    if (!Array.isArray(projects) || projects.length !== projectsById.size || !projects.every(validProject)
+        || new Set(projects.map(project => project.id)).size !== projectsById.size) return;
+
+    for (const { id, title, location: place, area, category, description, images } of projects) {
+      const { card, gallery, sync } = projectsById.get(id);
       const categoryLabel = category === 'residential' ? 'Жилой интерьер' : 'Коммерческий интерьер';
       card.dataset.category = category;
       card.querySelector('h3').textContent = title;
       card.querySelector('.project-meta').textContent = `${categoryLabel} · ≈ ${area} м²`;
-      card.querySelector('.project-location').textContent = location;
+      card.querySelector('.project-location').textContent = place;
       card.lastElementChild.textContent = description;
-      card.querySelector('.gallery-counter').textContent = `1 / ${images.length}`;
-      const gallery = card.querySelector('.project-gallery');
       gallery.setAttribute('aria-label', `Фотографии проекта «${title}»`);
-      gallery.replaceChildren(...images.map(src => {
-        const image = document.createElement('img');
+
+      const currentPaths = Array.from(gallery.children, imagePath);
+      if (images.length === currentPaths.length && images.every((path, i) => path === currentPaths[i])) continue;
+      const placeholder = gallery.querySelector('img[data-src]')?.getAttribute('src');
+      gallery.replaceChildren(...images.map((path, index) => {
+        const original = gallery.children[currentPaths.indexOf(path)];
+        const image = original?.cloneNode(false) || document.createElement('img');
+        image.alt ||= title;
         image.loading = 'lazy';
-        image.alt = imageAlts.get(src) || title;
-        image.src = src;
+        image.decoding = 'async';
+        image.src = index === 0 || !placeholder ? path : placeholder;
+        if (index > 0 && placeholder) image.dataset.src = path;
+        else delete image.dataset.src;
         return image;
       }));
-      return card;
-    });
-    projectList.replaceChildren(...cards);
+      gallery.scrollLeft = 0;
+      sync();
+    }
     applyFilter();
   } catch {
     // Если API недоступен, остаются статические карточки.
   }
 }
-
-// Фильтр сохраняет текущую фотографию каждой карточки.
-function applyFilter() {
-  const category = document.querySelector('.filters [aria-pressed="true"]').dataset.category;
-  for (const card of projectList.children) {
-    card.hidden = category !== 'all' && card.dataset.category !== category;
-  }
-}
-for (const filter of filters) {
-  filter.addEventListener('click', () => {
-    for (const button of filters) button.setAttribute('aria-pressed', String(button === filter));
-    applyFilter();
-  });
-}
-
-// Стрелки прокручивают галерею на ширину одного кадра.
-projectList.addEventListener('click', event => {
-  const arrow = event.target.closest('.gallery-prev, .gallery-next');
-  if (!arrow) return;
-  const gallery = arrow.closest('article').querySelector('.project-gallery');
-  const direction = arrow.matches('.gallery-next') ? 1 : -1;
-  gallery.scrollBy({ left: direction * gallery.clientWidth, behavior: 'smooth' });
-});
-projectList.addEventListener('scroll', ({ target: gallery }) => {
-  if (!gallery.matches('.project-gallery') || !gallery.clientWidth) return;
-  const count = gallery.children.length;
-  const index = Math.round(gallery.scrollLeft / gallery.clientWidth);
-  const position = Math.max(1, Math.min(count, index + 1));
-  gallery.nextElementSibling.querySelector('.gallery-counter').textContent = `${position} / ${count}`;
-}, true);
 
 // Калькулятор и перенос параметров в заявку.
 const rates = { layout: 3500, full: 10000, turnkey: 18000 };
@@ -79,9 +134,16 @@ const packageInput = document.getElementById('calculator-package');
 const amount = document.getElementById('calculator-amount');
 const label = document.getElementById('calculator-label');
 const form = document.getElementById('contact-form');
+
 function updateEstimate() {
   amount.textContent = formatter.format(slider.value * rates[packageInput.value]);
   label.textContent = `Пример расчёта для ${slider.value} м²`;
+}
+function commitArea() {
+  // Ползунок ограничивает число диапазоном 30–250 м².
+  if (Number.isFinite(areaInput.valueAsNumber)) slider.value = areaInput.valueAsNumber;
+  areaInput.value = slider.value;
+  updateEstimate();
 }
 slider.addEventListener('input', () => {
   areaInput.value = slider.value;
@@ -92,12 +154,6 @@ areaInput.addEventListener('input', () => {
   slider.value = areaInput.value;
   updateEstimate();
 });
-function commitArea() {
-  // Ползунок ограничивает число диапазоном 30–250 м².
-  if (Number.isFinite(areaInput.valueAsNumber)) slider.value = areaInput.valueAsNumber;
-  areaInput.value = slider.value;
-  updateEstimate();
-}
 areaInput.addEventListener('change', commitArea);
 packageInput.addEventListener('change', updateEstimate);
 document.querySelector('.calculator-result a').addEventListener('click', () => {
@@ -106,35 +162,43 @@ document.querySelector('.calculator-result a').addEventListener('click', () => {
   form.elements.package.value = packageInput.value;
 });
 
-// Отправка формы и ответ сервера.
+// Форма различает ожидание, подтверждение и ошибки.
 const contactStatus = document.getElementById('contact-status');
 const submit = form.querySelector('[type="submit"]');
+function setStatus(state, message) {
+  contactStatus.dataset.state = state;
+  contactStatus.textContent = message;
+}
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (submit.disabled) return;
   if (localFile) {
-    contactStatus.textContent = 'Для отправки заявки откройте сайт через Vercel.';
+    setStatus('error', 'Для отправки заявки откройте сайт через Vercel.');
     return;
   }
   submit.disabled = true;
-  contactStatus.textContent = 'Отправляем заявку…';
+  setStatus('pending', 'Отправляем заявку…');
+  const fallback = 'Не удалось отправить заявку. Попробуйте ещё раз.';
   try {
     const response = await fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(Object.fromEntries(new FormData(form))),
     });
-    const result = await response.json();
-    if (response.ok && result.success) {
-      contactStatus.textContent = `${result.message} Номер заявки: ${result.requestId}.`;
+    const result = await response.json().catch(() => null);
+    if (response.ok && result?.success === true && typeof result.requestId === 'string'
+        && typeof result.message === 'string') {
+      setStatus('success', `${result.message} Номер заявки: ${result.requestId}.`);
       form.reset();
     } else {
-      contactStatus.textContent = result.errors.join(' ');
+      const errors = Array.isArray(result?.errors) ? result.errors.filter(error => typeof error === 'string').join(' ') : '';
+      setStatus('error', errors || fallback);
     }
   } catch {
-    contactStatus.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз.';
+    setStatus('error', fallback);
   } finally {
     submit.disabled = false;
   }
 });
+commitArea();
 loadProjects();

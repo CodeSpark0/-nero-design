@@ -23,9 +23,11 @@ body {
   font: 1rem / 1.65 var(--body);
 }
 h1, h2, h3, p, dl, dd, fieldset, ul { margin: 0; }
-fieldset, .site-header ul, .gallery-controls button { padding: 0; }
-fieldset, .gallery-controls button { border: 0; }
-fieldset, .project-gallery img { min-width: 0; }
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
 h1, h2, h3 {
   font-family: var(--display);
   font-weight: 600;
@@ -39,7 +41,11 @@ a, button, input, select { color: inherit; }
 a { text-decoration: none; }
 button, input, select { font: inherit; }
 :disabled { cursor: not-allowed; }
-:focus-visible { outline: 2px solid var(--ink); }
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.section[id], #contact-form { scroll-margin-top: 1rem; }
 .intro, .note { color: var(--muted); }
 .note, .site-header nav a, .project-location, .field label, .site-footer,
 .button, .filters button { font-size: 0.875rem; }
@@ -56,9 +62,10 @@ button, input, select { font: inherit; }
 .hero-media, .pricing-grid article, .calculator-panel, .contact-form { border: 1px solid var(--line); }
 .hero-media, .pricing-grid article, .calculator-fields, .contact-form { background: var(--surface); }
 .project-gallery, .calculator-panel { background: var(--line); }
-.header-inner, .footer-inner, .section-heading, .gallery-controls, .site-header ul,
-.filters, .stats > div, .faq-list summary { display: flex; }
-.header-inner, .footer-inner, .section-heading, .gallery-controls, .faq-list summary { justify-content: space-between; }
+.header-inner, .footer-inner, .section-heading, .gallery-controls, .faq-list summary {
+  display: flex;
+  justify-content: space-between;
+}
 .header-inner, .hero, .gallery-controls, .faq-list summary { align-items: center; }
 .footer-inner, .section-heading, .site-header ul, .filters { flex-wrap: wrap; }
 .section-heading {
@@ -66,8 +73,6 @@ button, input, select { font: inherit; }
   gap: 1.25rem;
   margin-bottom: var(--grid-gap);
 }
-.site-header nav a, .hero-media video, .project-gallery img, .field label, .field input[type="range"] { display: block; }
-.hero-media video, .project-gallery img, .field input, .field select { width: 100%; }
 .hero, .split-layout {
   display: grid;
   gap: var(--wide-gap);
@@ -113,12 +118,17 @@ button, input, select { font: inherit; }
 .site-header nav a, .wordmark small, .hero-copy p { color: var(--muted); }
 .wordmark small, .project-meta { text-transform: uppercase; }
 .site-header ul {
+  display: flex;
   justify-content: end;
   gap: 0.5rem 2rem;
+  padding: 0;
   list-style: none;
 }
 .site-header nav a, .site-footer a, .wordmark small, .project-location, .filters button { font-weight: 600; }
-.site-header nav a { padding-block: 0.375rem; }
+.site-header nav a {
+  display: block;
+  padding-block: 0.375rem;
+}
 .site-header nav a:hover, .site-footer a:hover { text-decoration: underline; }
 .hero {
   grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
@@ -144,6 +154,7 @@ button, input, select { font: inherit; }
 }
 .stats { margin-top: var(--wide-gap); }
 .stats > div {
+  display: flex;
   flex-direction: column-reverse;
   justify-content: end;
   gap: 0.5rem;
@@ -151,18 +162,26 @@ button, input, select { font: inherit; }
 }
 .stats dd { font: 500 4rem / 1 var(--display); }
 .stats dt, .project-grid p, .gallery-controls, .filters button { color: var(--muted); }
-.filters { gap: 0.375rem; }
+.filters {
+  display: flex;
+  gap: 0.375rem;
+}
 .filters button {
+  min-height: 44px;
   padding: 0.5rem 0.875rem;
   border: 1px solid var(--line);
+  background: transparent;
 }
-.filters button:not([aria-pressed="true"]), .gallery-controls button { background: transparent; }
 .filters button:not(:disabled):hover { border-color: var(--ink); }
 .filters button[aria-pressed="true"]:not(:disabled):hover { opacity: 0.85; }
 .project-grid { row-gap: var(--wide-gap); }
 .project-grid article { padding-bottom: 1.25rem; }
 .hero-media video, .project-gallery { aspect-ratio: 4 / 5; }
-.hero-media video, .project-gallery img { object-fit: cover; }
+.hero-media video, .project-gallery img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
 .project-gallery {
   display: grid;
   grid-auto-flow: column;
@@ -176,10 +195,18 @@ button, input, select { font: inherit; }
 }
 .project-gallery img {
   height: 100%;
+  min-width: 0;
   min-height: 0;
   scroll-snap-align: start;
 }
-.gallery-controls button { padding: 0.55rem 1rem; }
+.gallery-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border: 0;
+  background: transparent;
+}
+.gallery-controls button:disabled { opacity: 0.5; }
 .gallery-controls button:not(:disabled):hover { background: var(--line); }
 .gallery-counter, .project-meta { font-size: 0.8125rem; }
 .project-meta {
@@ -214,7 +241,11 @@ button, input, select { font: inherit; }
   background: var(--background);
 }
 .calculator-result output { font: 600 clamp(3rem, 6vw, 5.5rem) / 0.95 var(--display); }
-.field label { margin-bottom: 0.375rem; }
+.field label {
+  display: block;
+  margin-bottom: 0.375rem;
+}
+.field input, .field select { width: 100%; }
 .field input:not([type="range"]), .field select {
   min-height: 3.125rem;
   padding: 0.625rem 0.75rem;
@@ -222,8 +253,9 @@ button, input, select { font: inherit; }
   border-radius: 0;
   background: var(--background);
 }
-.calculator-result p, .field :disabled { color: var(--muted); }
+.calculator-result p { color: var(--muted); }
 .field input[type="range"] {
+  display: block;
   min-height: 1.75rem;
   margin: 0;
   accent-color: var(--ink);
@@ -235,6 +267,15 @@ button, input, select { font: inherit; }
   gap: 1rem;
   margin-bottom: 1.5rem;
 }
+#contact-status:is([data-state="success"], [data-state="error"]) {
+  padding: 0.65rem 0.875rem;
+  color: var(--ink);
+}
+#contact-status[data-state="success"] {
+  border-left: 2px solid var(--ink);
+  background: var(--tint);
+}
+#contact-status[data-state="error"] { border: 1px solid var(--muted); }
 
 /* Вопросы и подвал */
 .faq-list summary {
@@ -281,4 +322,8 @@ button, input, select { font: inherit; }
   .hero, .split-layout, .calculator-panel, .stats, .project-grid, .contact-fields { grid-template-columns: 1fr; }
   .hero { padding-block: 2.5rem 3.25rem; }
   .hero-media { width: min(100%, 34rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
