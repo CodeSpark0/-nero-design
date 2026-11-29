@@ -11,9 +11,9 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 </head>
-<body>
+<body id="top">
   <!-- 1. Шапка и первый экран. Ссылки ведут к разделам этой страницы. -->
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="container header-inner">
       <a class="wordmark" href="#top" aria-label="NERO Design Company">
         <span>NERO</span>
@@ -84,11 +84,21 @@
         <div class="project-grid" id="project-list">
           <article data-project-id="1" data-category="residential">
             <div class="project-gallery" role="group" aria-label="Фотографии проекта «Квартира»" tabindex="0">
-              <img src="images/Appartement_1.jpg" alt="Круглый обеденный стол у окна" width="1440" height="1800" loading="lazy" decoding="async">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/Appartement_2.jpg" alt="Гостиная с видом на кухню" width="1440" height="1800" loading="lazy" decoding="async">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/Appartement_3.jpg" alt="Угловой диван у больших окон" width="1440" height="1800" loading="lazy" decoding="async">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/Appartement_4.jpg" alt="Обеденная зона на фоне деревянных панелей" width="1440" height="1800" loading="lazy" decoding="async">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/Appartement_5.jpg" alt="Вид из кухни на гостиную" width="1440" height="1800" loading="lazy" decoding="async">
+              <button class="gallery-slide" type="button">
+                <img src="images/Appartement_1.jpg" alt="Круглый обеденный стол у окна" width="1440" height="1800" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-slide" type="button">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/Appartement_2.jpg" alt="Гостиная с видом на кухню" width="1440" height="1800" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-slide" type="button">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/Appartement_3.jpg" alt="Угловой диван у больших окон" width="1440" height="1800" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-slide" type="button">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/Appartement_4.jpg" alt="Обеденная зона на фоне деревянных панелей" width="1440" height="1800" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-slide" type="button">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/Appartement_5.jpg" alt="Вид из кухни на гостиную" width="1440" height="1800" loading="lazy" decoding="async">
+              </button>
             </div>
             <div class="gallery-controls">
               <button class="gallery-prev" type="button" aria-label="Предыдущее фото" disabled>←</button>
@@ -103,9 +113,15 @@
 
           <article data-project-id="2" data-category="residential">
             <div class="project-gallery" role="group" aria-label="Фотографии проекта «Спальня с гардеробной»" tabindex="0">
-              <img src="images/Bedroom_1.jpg" alt="Кровать с двумя подвесными светильниками" width="1207" height="1094" loading="lazy" decoding="async">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/Bedroom_2.jpg" alt="Вид из спальни на остеклённую гардеробную" width="1262" height="1142" loading="lazy" decoding="async">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/Bedroom_3.jpg" alt="Стеклянные двери гардеробной и полки с подсветкой" width="1261" height="1141" loading="lazy" decoding="async">
+              <button class="gallery-slide" type="button">
+                <img src="images/Bedroom_1.jpg" alt="Кровать с двумя подвесными светильниками" width="1207" height="1094" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-slide" type="button">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/Bedroom_2.jpg" alt="Вид из спальни на остеклённую гардеробную" width="1262" height="1142" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-slide" type="button">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/Bedroom_3.jpg" alt="Стеклянные двери гардеробной и полки с подсветкой" width="1261" height="1141" loading="lazy" decoding="async">
+              </button>
             </div>
             <div class="gallery-controls">
               <button class="gallery-prev" type="button" aria-label="Предыдущее фото" disabled>←</button>
@@ -120,10 +136,18 @@
 
           <article data-project-id="3" data-category="residential">
             <div class="project-gallery" role="group" aria-label="Фотографии проекта «Спальня с рабочей зоной»" tabindex="0">
-              <img src="images/Bedroom2_1.jpg" alt="Письменный стол и встроенные полки у окна" width="1440" height="1612" loading="lazy" decoding="async">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/Bedroom2_2.jpg" alt="Рабочее место и кресла в спальне" width="1440" height="1612" loading="lazy" decoding="async">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/Bedroom2_3.jpg" alt="Кровать и кресло рядом с окном" width="1440" height="1612" loading="lazy" decoding="async">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/Bedroom2_4.jpg" alt="Кровать на фоне тёмной панели и два кресла" width="1440" height="1612" loading="lazy" decoding="async">
+              <button class="gallery-slide" type="button">
+                <img src="images/Bedroom2_1.jpg" alt="Письменный стол и встроенные полки у окна" width="1440" height="1612" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-slide" type="button">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/Bedroom2_2.jpg" alt="Рабочее место и кресла в спальне" width="1440" height="1612" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-slide" type="button">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/Bedroom2_3.jpg" alt="Кровать и кресло рядом с окном" width="1440" height="1612" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-slide" type="button">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/Bedroom2_4.jpg" alt="Кровать на фоне тёмной панели и два кресла" width="1440" height="1612" loading="lazy" decoding="async">
+              </button>
             </div>
             <div class="gallery-controls">
               <button class="gallery-prev" type="button" aria-label="Предыдущее фото" disabled>←</button>
@@ -138,11 +162,21 @@
 
           <article data-project-id="4" data-category="commercial">
             <div class="project-gallery" role="group" aria-label="Фотографии проекта «Детская игровая комната»" tabindex="0">
-              <img src="images/playroom_1.jpg" alt="Декоративное дерево и оранжевые пуфы в игровой" width="1440" height="1800" loading="lazy" decoding="async">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/playroom_2.jpg" alt="Зона отдыха с пуфами и круглой нишей" width="1440" height="1800" loading="lazy" decoding="async">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/playroom_3.jpg" alt="Игровая с сухим бассейном и качалкой" width="1440" height="1800" loading="lazy" decoding="async">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/playroom_4.jpg" alt="Скамья из деревянных реек вокруг дерева" width="1440" height="1800" loading="lazy" decoding="async">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/playroom_5.jpg" alt="Детский столик для занятий у окна" width="1440" height="1800" loading="lazy" decoding="async">
+              <button class="gallery-slide" type="button">
+                <img src="images/playroom_1.jpg" alt="Декоративное дерево и оранжевые пуфы в игровой" width="1440" height="1800" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-slide" type="button">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/playroom_2.jpg" alt="Зона отдыха с пуфами и круглой нишей" width="1440" height="1800" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-slide" type="button">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/playroom_3.jpg" alt="Игровая с сухим бассейном и качалкой" width="1440" height="1800" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-slide" type="button">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/playroom_4.jpg" alt="Скамья из деревянных реек вокруг дерева" width="1440" height="1800" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-slide" type="button">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/playroom_5.jpg" alt="Детский столик для занятий у окна" width="1440" height="1800" loading="lazy" decoding="async">
+              </button>
             </div>
             <div class="gallery-controls">
               <button class="gallery-prev" type="button" aria-label="Предыдущее фото" disabled>←</button>
@@ -157,10 +191,18 @@
 
           <article data-project-id="5" data-category="commercial">
             <div class="project-gallery" role="group" aria-label="Фотографии проекта «Лаунж»" tabindex="0">
-              <img src="images/LOUNGE_1.jpg" alt="Проход вдоль окон с росписью и латунными светильниками" width="1086" height="1448" loading="lazy" decoding="async">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/LOUNGE_2.jpg" alt="Столики у расписной стены" width="1086" height="1448" loading="lazy" decoding="async">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/LOUNGE_3.jpg" alt="Вход в зал с тканевыми полотнами под потолком" width="1034" height="1378" loading="lazy" decoding="async">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/LOUNGE_4.jpg" alt="Столы и мягкие диваны в зале" width="1086" height="1448" loading="lazy" decoding="async">
+              <button class="gallery-slide" type="button">
+                <img src="images/LOUNGE_1.jpg" alt="Проход вдоль окон с росписью и латунными светильниками" width="1086" height="1448" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-slide" type="button">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/LOUNGE_2.jpg" alt="Столики у расписной стены" width="1086" height="1448" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-slide" type="button">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/LOUNGE_3.jpg" alt="Вход в зал с тканевыми полотнами под потолком" width="1034" height="1378" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-slide" type="button">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/LOUNGE_4.jpg" alt="Столы и мягкие диваны в зале" width="1086" height="1448" loading="lazy" decoding="async">
+              </button>
             </div>
             <div class="gallery-controls">
               <button class="gallery-prev" type="button" aria-label="Предыдущее фото" disabled>←</button>
@@ -175,9 +217,15 @@
 
           <article data-project-id="6" data-category="commercial">
             <div class="project-gallery" role="group" aria-label="Фотографии проекта «Офис»" tabindex="0">
-              <img src="images/office_1.jpg" alt="Стойка ресепшена на фоне тёмного камня" width="1440" height="1694" loading="lazy" decoding="async">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/office_2.jpg" alt="Вид от стойки ресепшена на кресла и окно" width="1440" height="1694" loading="lazy" decoding="async">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/office_3.jpg" alt="Зона ожидания с креслами и торшером" width="1440" height="1694" loading="lazy" decoding="async">
+              <button class="gallery-slide" type="button">
+                <img src="images/office_1.jpg" alt="Стойка ресепшена на фоне тёмного камня" width="1440" height="1694" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-slide" type="button">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/office_2.jpg" alt="Вид от стойки ресепшена на кресла и окно" width="1440" height="1694" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-slide" type="button">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/office_3.jpg" alt="Зона ожидания с креслами и торшером" width="1440" height="1694" loading="lazy" decoding="async">
+              </button>
             </div>
             <div class="gallery-controls">
               <button class="gallery-prev" type="button" aria-label="Предыдущее фото" disabled>←</button>
@@ -337,10 +385,35 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>NERO Design Company</p>
-      <p>Астана, Казахстан</p>
-      <p><a href="https://www.instagram.com/nero_design_company/">Instagram @nero_design_company</a></p>
+      <div class="footer-studio">
+        <p>© 2026 NERO Design Company</p>
+        <p>Астана, Казахстан</p>
+      </div>
+      <div class="footer-links">
+        <nav aria-label="Навигация в подвале">
+          <ul>
+            <li><a href="#about">О студии</a></li>
+            <li><a href="#projects">Проекты</a></li>
+            <li><a href="#pricing">Тарифы</a></li>
+            <li><a href="#calculator">Калькулятор</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+          </ul>
+        </nav>
+        <ul aria-label="Связаться со студией">
+          <li><a href="tel:+77776747272" target="_blank" rel="noopener noreferrer">+7 777 674 7272</a></li>
+          <li><a href="https://wa.me/77776747272" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          <li><a href="https://www.instagram.com/nero_design_company/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://go.2gis.com/waBWa" target="_blank" rel="noopener noreferrer">2GIS</a></li>
+        </ul>
+      </div>
+      <a class="footer-wordmark" href="#top" aria-label="NERO, в начало страницы">NERO</a>
     </div>
   </footer>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Просмотр фотографии" aria-describedby="lightbox-caption">
+    <button type="button" aria-label="Закрыть просмотр" autofocus>×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+    <p id="lightbox-caption"></p>
+  </dialog>
 </body>
 </html>

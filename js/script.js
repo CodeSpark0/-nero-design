@@ -3,6 +3,7 @@ const filters = document.querySelectorAll('.filters button');
 const localFile = location.protocol === 'file:';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const imagePath = image => image.dataset.src || image.getAttribute('src');
+const slideImage = slide => slide.firstElementChild;
 
 if (reducedMotion.matches) {
   const video = document.querySelector('.hero-media video');
@@ -29,7 +30,7 @@ function setupGallery(card) {
   function sync() {
     if (!gallery.clientWidth) return;
     const index = currentIndex();
-    loadImage(gallery.children[index]);
+    loadImage(slideImage(gallery.children[index]));
     const count = `${index + 1} / ${gallery.children.length}`;
     if (counter.textContent === count) return;
     counter.textContent = count;
@@ -39,7 +40,7 @@ function setupGallery(card) {
 
   function move(direction) {
     const index = clampIndex(currentIndex() + direction);
-    loadImage(gallery.children[index]);
+    loadImage(slideImage(gallery.children[index]));
     gallery.scrollTo({
       left: index * gallery.clientWidth,
       behavior: reducedMotion.matches ? 'instant' : 'smooth',
@@ -102,19 +103,20 @@ async function loadProjects() {
       card.lastElementChild.textContent = description;
       gallery.setAttribute('aria-label', `Фотографии проекта «${title}»`);
 
-      const currentPaths = Array.from(gallery.children, imagePath);
+      const currentPaths = Array.from(gallery.children, slide => imagePath(slideImage(slide)));
       if (images.length === currentPaths.length && images.every((path, i) => path === currentPaths[i])) continue;
       const placeholder = gallery.querySelector('img[data-src]')?.getAttribute('src');
       gallery.replaceChildren(...images.map((path, index) => {
         const original = gallery.children[currentPaths.indexOf(path)];
-        const image = original?.cloneNode(false) || document.createElement('img');
+        const slide = original?.cloneNode(true) || gallery.firstElementChild.cloneNode(false);
+        const image = slideImage(slide) || slide.appendChild(document.createElement('img'));
         image.alt ||= title;
         image.loading = 'lazy';
         image.decoding = 'async';
         image.src = index === 0 || !placeholder ? path : placeholder;
         if (index > 0 && placeholder) image.dataset.src = path;
         else delete image.dataset.src;
-        return image;
+        return slide;
       }));
       gallery.scrollLeft = 0;
       sync();
@@ -123,6 +125,34 @@ async function loadProjects() {
   } catch {
     // Если API недоступен, остаются статические карточки.
   }
+}
+
+// Лайтбокс использует исходный кадр, в том числе отложенный.
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = lightbox.querySelector('img');
+const lightboxCaption = document.getElementById('lightbox-caption');
+const closeLightbox = lightbox.querySelector('button');
+projectList.addEventListener('click', event => {
+  const slide = event.target.closest('.gallery-slide');
+  if (!slide || lightbox.open || typeof lightbox.showModal !== 'function') return;
+  const image = slideImage(slide);
+  const title = slide.closest('article').querySelector('h3').textContent;
+  loadImage(image);
+  lightboxImage.src = imagePath(image);
+  lightboxImage.alt = image.alt;
+  lightboxCaption.textContent = image.alt && image.alt !== title ? `${title} — ${image.alt}` : title;
+  lightbox.showModal();
+});
+lightbox.addEventListener('click', event => {
+  if (event.target === lightbox || event.target === closeLightbox) lightbox.close();
+});
+
+// Якоря учитывают фактическую высоту закреплённой шапки.
+if (typeof ResizeObserver === 'function') {
+  const header = document.querySelector('.site-header');
+  const updateHeaderHeight = () => document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
+  updateHeaderHeight();
+  new ResizeObserver(updateHeaderHeight).observe(header);
 }
 
 // Калькулятор и перенос параметров в заявку.
@@ -202,3 +232,19 @@ form.addEventListener('submit', async event => {
 });
 commitArea();
 loadProjects();
+
+// Показываем карточки один раз, когда они входят в окно.
+if (!reducedMotion.matches && typeof IntersectionObserver === 'function') {
+  const reveal = new IntersectionObserver(entries => {
+    let delay = 0;
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      target.style.setProperty('--reveal-delay', `${delay}ms`);
+      target.classList.add('revealed');
+      reveal.unobserve(target);
+      delay += 70;
+    }
+  }, { threshold: 0.08 });
+  for (const card of projectList.children) reveal.observe(card);
+  document.documentElement.classList.add('reveal-ready');
+}
